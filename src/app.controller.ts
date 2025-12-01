@@ -11,9 +11,9 @@ import {
   Req,
 } from '@nestjs/common';
 import { SocketGateway } from './socket/socket.gateway';
-import OpenAI from 'openai';
 import { Request } from 'express';
 import { PORT } from './main';
+import axios from 'axios';
 
 const getTrimRoute = (route: string) => {
   const regex = /\/app\/([^\/]+)\/([^\/]+)/g;
@@ -34,15 +34,10 @@ export class AppController {
     @Param('roomId') roomId: string,
     @Query('message') message: string,
   ) {
-    const client = new OpenAI({
-      baseURL: `http://localhost:${PORT}/app/${roomId}`,
-      apiKey: 'someasdfsadfsf', // This is the default and can be omitted
-    });
-    const response = await client.responses.create({
-      model: 'gpt-4o',
-      instructions:
-        'You are a personal assistant who is here to help me with my problems',
-      input: message,
+    const url = `http://localhost:${PORT}/app/${roomId}`;
+    const response = await axios.post(url, {
+      message,
+      model: 'gpt-4',
     });
     return response;
   }
