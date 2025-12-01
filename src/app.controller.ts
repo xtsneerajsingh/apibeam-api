@@ -13,6 +13,7 @@ import {
 import { SocketGateway } from './socket/socket.gateway';
 import OpenAI from 'openai';
 import { Request } from 'express';
+import { PORT } from './main';
 
 const getTrimRoute = (route: string) => {
   const regex = /\/app\/([^\/]+)\/([^\/]+)/g;
@@ -34,7 +35,7 @@ export class AppController {
     @Query('message') message: string,
   ) {
     const client = new OpenAI({
-      baseURL: `http://localhost:3000/app/${roomId}`,
+      baseURL: `http://localhost:${PORT}/app/${roomId}`,
       apiKey: 'someasdfsadfsf', // This is the default and can be omitted
     });
     const response = await client.responses.create({
