@@ -12,8 +12,6 @@ import {
 } from '@nestjs/common';
 import { SocketGateway } from './socket/socket.gateway';
 import { Request } from 'express';
-import { PORT } from './main';
-import axios from 'axios';
 
 const getTrimRoute = (route: string) => {
   const regex = /\/app\/([^\/]+)\/([^\/]+)/g;
@@ -34,10 +32,12 @@ export class AppController {
     @Param('roomId') roomId: string,
     @Query('message') message: string,
   ) {
-    const url = `http://localhost:${PORT}/app/${roomId}`;
-    const response = await axios.post(url, {
-      message,
-      model: 'gpt-4',
+    const response = await this.gateway.sendToRoomAndWait(roomId, {
+      model: 'gpt-4o',
+      instructions:
+        'You are a personal assistant who is here to help me with my problems',
+      input: message,
+      route: 'responses',
     });
     return response;
   }
