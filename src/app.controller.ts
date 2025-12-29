@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import { SocketGateway } from './socket/socket.gateway';
 import { Request } from 'express';
+import { Cron } from '@nestjs/schedule';
 
 const getTrimRoute = (route: string) => {
   const regex = /\/app\/([^\/]+)\/([^\/]+)/g;
@@ -26,6 +27,12 @@ const getTrimRoute = (route: string) => {
 @Controller('app')
 export class AppController {
   constructor(private readonly gateway: SocketGateway) {}
+
+  // sample api call to our server for stopping the server from sleeping
+  @Cron('*/10 * * * *') // Runs every 10 minutes
+  async handleCron() {
+    await fetch('https://apibeam.bitsmall.in/');
+  }
 
   @Get(':roomId/test-me')
   async test(
