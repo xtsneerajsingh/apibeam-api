@@ -40,6 +40,7 @@ export class SocketGateway {
   handleClientResponse(@MessageBody() data: { roomId: string; message: any }) {
     const { roomId, message } = data;
     const resolver = this.pendingResponses.get(roomId);
+    console.log('message received ', resolver, roomId, message);
     if (resolver) {
       console.log('client response ', message);
       resolver(message); // Fulfill HTTP request
