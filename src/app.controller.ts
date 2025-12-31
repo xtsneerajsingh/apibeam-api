@@ -43,7 +43,7 @@ export class AppController {
       model: 'gpt-4o',
       instructions:
         'You are a personal assistant who is here to help me with my problems',
-      input: message,
+      body: message,
       route: 'responses',
     });
     return response;
