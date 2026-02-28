@@ -28,6 +28,12 @@ const getTrimRoute = (route: string) => {
 export class AppController {
   constructor(private readonly gateway: SocketGateway) {}
 
+  // sample api call to our server for stopping the server from sleeping
+  @Cron('*/10 * * * *') // Runs every 10 minutes
+  async handleCron() {
+    await fetch('https://apibeam.bitsmall.in/');
+    await fetch('https://nxpage.onrender.com/');
+  }
 
   @Get(':roomId/test-me')
   async test(
