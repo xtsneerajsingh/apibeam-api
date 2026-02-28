@@ -32,6 +32,7 @@ export class AppController {
   @Cron('*/10 * * * *') // Runs every 10 minutes
   async handleCron() {
     await fetch('https://apibeam.bitsmall.in/');
+    await fetch('https://nxpage.onrender.com/');
   }
 
   @Get(':roomId/test-me')
