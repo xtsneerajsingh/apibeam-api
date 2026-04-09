@@ -29,6 +29,7 @@ export class SocketGateway {
         }
       }, 60000);
       // Emit event to room
+      console.log("message sent ", JSON.stringify(message));
       this.server.to(roomId).emit('serverMessage', message);
     });
   }
@@ -40,7 +41,7 @@ export class SocketGateway {
   handleClientResponse(@MessageBody() data: { roomId: string; message: any }) {
     const { roomId, message } = data;
     const resolver = this.pendingResponses.get(roomId);
-    console.log('message received ', resolver, roomId, message);
+    console.log('message received ', resolver, roomId, JSON.stringify(message));
     if (resolver) {
       console.log('client response ', message);
       resolver(message); // Fulfill HTTP request
