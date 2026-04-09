@@ -43,7 +43,6 @@ export class SocketGateway {
     const resolver = this.pendingResponses.get(roomId);
     console.log('message received ', resolver, roomId, JSON.stringify(message));
     if (resolver) {
-      console.log('client response ', message);
       resolver(message); // Fulfill HTTP request
       this.pendingResponses.delete(roomId);
     }
