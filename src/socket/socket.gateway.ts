@@ -25,8 +25,8 @@ export class SocketGateway {
       setTimeout(() => {
         if (this.pendingResponses.has(roomId)) {
           console.error('Timeout firing for room', roomId);
-          reject(new Error('Request timed out. The ChatGPT tab opened by the extension may have been closed or is no longer available. Please reopen it and try again.'));          this.pendingResponses.delete(roomId);
           this.pendingResponses.delete(roomId);
+          throw new Error('Request timed out. The ChatGPT tab opened by the extension may have been closed or is no longer available. Please reopen it and try again.');          
         }
       }, 60000);
       // Emit event to room
