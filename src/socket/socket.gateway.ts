@@ -4,6 +4,7 @@ import {
   MessageBody,
   WebSocketServer,
 } from '@nestjs/websockets';
+import { GatewayTimeoutException } from '@nestjs/common';
 import { Server, Socket } from 'socket.io';
 
 @WebSocketGateway({
@@ -14,6 +15,7 @@ export class SocketGateway {
   server: Server;
 
   private pendingResponses = new Map<string, (msg: any) => void>();
+  private pendingTimeouts = new Map<string, NodeJS.Timeout>();
 
   /**
    * HTTP Route calls this to emit message and wait for response
@@ -22,15 +24,22 @@ export class SocketGateway {
     return new Promise((resolve, reject) => {
       // Save resolver so WS response can resolve this HTTP request
       this.pendingResponses.set(roomId, resolve);
-      setTimeout(() => {
+
+      const timeout = setTimeout(() => {
         if (this.pendingResponses.has(roomId)) {
-          console.error('Timeout firing for room', roomId);
           this.pendingResponses.delete(roomId);
-          throw new Error('Request timed out. The ChatGPT tab opened by the extension may have been closed or is no longer available. Please reopen it and try again.');          
+          this.pendingTimeouts.delete(roomId);
+          reject(
+            new GatewayTimeoutException(
+              'Request timed out. The ChatGPT tab opened by the extension may have been closed or is no longer available. Please reopen it and try again.',
+            ),
+          );
         }
       }, 60000);
+
+      this.pendingTimeouts.set(roomId, timeout);
       // Emit event to room
-      console.log("message sent ", JSON.stringify(message));
+      console.log('message sent ', JSON.stringify(message));
       this.server.to(roomId).emit('serverMessage', message);
     });
   }
@@ -42,7 +51,12 @@ export class SocketGateway {
   handleClientResponse(@MessageBody() data: { roomId: string; message: any }) {
     const { roomId, message } = data;
     const resolver = this.pendingResponses.get(roomId);
+    const timeout = this.pendingTimeouts.get(roomId);
     console.log('message received ', resolver, roomId, JSON.stringify(message));
+    if (timeout) {
+      clearTimeout(timeout);
+      this.pendingTimeouts.delete(roomId);
+    }
     if (resolver) {
       resolver(message); // Fulfill HTTP request
       this.pendingResponses.delete(roomId);
