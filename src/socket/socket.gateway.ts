@@ -19,12 +19,13 @@ export class SocketGateway {
    * HTTP Route calls this to emit message and wait for response
    */
   async sendToRoomAndWait(roomId: string, message: any): Promise<any> {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       // Save resolver so WS response can resolve this HTTP request
       this.pendingResponses.set(roomId, resolve);
       setTimeout(() => {
         if (this.pendingResponses.has(roomId)) {
-          resolve({ error: 'Request timed out' });
+          console.error('Timeout firing for room', roomId);
+          reject(new Error('Request timed out. The ChatGPT tab opened by the extension may have been closed or is no longer available. Please reopen it and try again.'));          this.pendingResponses.delete(roomId);
           this.pendingResponses.delete(roomId);
         }
       }, 60000);
