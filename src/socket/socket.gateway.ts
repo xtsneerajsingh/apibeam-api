@@ -29,6 +29,7 @@ export class SocketGateway {
         if (this.pendingResponses.has(roomId)) {
           this.pendingResponses.delete(roomId);
           this.pendingTimeouts.delete(roomId);
+          console.log('api timeout');
           reject(
             new GatewayTimeoutException(
               'Request timed out. The ChatGPT tab opened by the extension may have been closed or is no longer available. Please reopen it and try again.',
