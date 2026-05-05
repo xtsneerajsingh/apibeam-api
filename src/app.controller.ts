@@ -31,7 +31,9 @@ export class AppController {
   // sample api call to our server for stopping the server from sleeping
   @Cron('*/10 * * * *') // Runs every 10 minutes
   async handleCron() {
-    await fetch('https://apibeam.bitsmall.in/');
+    if (process.env.NODE_ENV !== 'dev') {
+      await fetch('https://apibeam.bitsmall.in/');
+    }
     // await fetch('https://nxpage.onrender.com/');
   }
 
