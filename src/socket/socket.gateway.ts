@@ -33,7 +33,7 @@ export class SocketGateway {
           reject(
             new GatewayTimeoutException(
               `Request timed out. The ChatGPT tab opened by the extension may have been closed or is no longer available. Please reopen the tab and try again.
-              To verify that your setup is complete, please watch the video here:
+              Please watch the video here to see how to use the extension:
               https://github.com/niteshSingh17/apibeam/#apibeam`,
             ),
           );
