@@ -71,6 +71,9 @@ Check out a few resources that may come in handy when working with NestJS:
 - Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
 
 ## Support
+The server also detects an `Accept: text/event-stream` request header (used by clients like the VS Code Copilot SDK) and streams SSE automatically, even without an explicit `stream` flag.
+
+For `/v1/responses` routes the server emits the full OpenAI Responses API event sequence:
 
 Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
 
