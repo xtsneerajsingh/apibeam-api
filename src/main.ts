@@ -2,7 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import * as express from 'express';
 import { AppModule } from './app.module';
 
-export const PORT = process.env.PORT || 3000;
+export const PORT = Number(process.env.PORT) || 3000;
 
 const chromeId = 'lppnphjckpnmekbjlciagcebgjempohh';
 
@@ -21,11 +21,10 @@ async function bootstrap() {
         },
   );
 
-  await app.listen(PORT, () => {
-    console.log('Server started on: ', PORT);
-    console.log('API URL: ', `http://localhost:${PORT}/`);
+  await app.listen(PORT, '0.0.0.0', () => {
+    console.log('Server started on:', PORT);
+    console.log('API URL:', `http://0.0.0.0:${PORT}/`);
   });
-
-  await app.listen(PORT);
 }
+
 bootstrap();
