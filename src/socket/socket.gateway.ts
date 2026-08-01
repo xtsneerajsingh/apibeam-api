@@ -40,10 +40,10 @@ export class SocketGateway {
         }
       }, 60000);
 
+      this.server.to(roomId).emit('serverMessage', message);
       this.pendingTimeouts.set(roomId, timeout);
       // Emit event to room
       console.log('message sent ', JSON.stringify(message));
-      this.server.to(roomId).emit('serverMessage', message);
     });
   }
 
