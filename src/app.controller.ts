@@ -14,6 +14,7 @@ import {
 } from '@nestjs/common';
 import { SocketGateway } from './socket/socket.gateway';
 import { Request, Response } from 'express';
+import { Cron } from '@nestjs/schedule';
 
 const getTrimRoute = (route: string) => {
   const regex = /\/app\/([^\/]+)\/([^\/]+)/g;

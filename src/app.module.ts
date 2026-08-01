@@ -5,6 +5,7 @@ import { SocketModule } from './socket/socket.module';
 import { ScheduleModule } from '@nestjs/schedule';
 import { RequestOriginInterceptor } from './common/interceptors/request-origin.interceptor';
 import { StreamMiddleware } from './common/middlewares/stream.middleware';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 
 @Module({
   imports: [SocketModule, ScheduleModule.forRoot()],
