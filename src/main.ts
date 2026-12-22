@@ -2,6 +2,24 @@ import { NestFactory } from '@nestjs/core';
 import * as express from 'express';
 import { AppModule } from './app.module';
 
+// Polyfill globalThis.crypto.randomUUID for Node < 20.
+// @nestjs/schedule v6 calls crypto.randomUUID(), which is only available as
+// a global in Node 20+. This environment runs Node 18, so provide it from the
+// 'crypto' module (randomUUID has existed there since Node 14.17).
+if (typeof (globalThis as any).crypto === 'undefined') {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { randomUUID } = require('crypto');
+  Object.defineProperty(globalThis, 'crypto', {
+    value: { randomUUID },
+    configurable: true,
+    writable: true,
+  });
+} else if (typeof (globalThis as any).crypto.randomUUID === 'undefined') {
+  // eslint-disable-next-line @typescript-eslint/no-var-requires
+  const { randomUUID } = require('crypto');
+  (globalThis as any).crypto.randomUUID = randomUUID;
+}
+
 export const PORT = Number(process.env.PORT) || 3000;
 
 const chromeId = 'lppnphjckpnmekbjlciagcebgjempohh';

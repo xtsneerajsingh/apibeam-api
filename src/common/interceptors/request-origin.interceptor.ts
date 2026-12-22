@@ -16,12 +16,14 @@ export class RequestOriginInterceptor implements NestInterceptor {
 
     if (request) {
       const { method, originalUrl, ip, headers } = request;
+      // GET query strings can contain the prompt, so keep them out of the logs
+      const path = originalUrl.split('?')[0];
       const userAgent = headers['user-agent'] || '';
       const origin = headers['origin'] || '';
       const referer = headers['referer'] || '';
 
       this.logger.log(
-        `Incoming Request: [${method}] ${originalUrl} - IP: ${ip} - Origin: ${origin} - Referer: ${referer} - User-Agent: ${userAgent}`
+        `Incoming Request: [${method}] ${path} - IP: ${ip} - Origin: ${origin} - Referer: ${referer} - User-Agent: ${userAgent}`
       );
     }
 

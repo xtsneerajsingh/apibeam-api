@@ -1,4 +1,5 @@
 import {
+  BadGatewayException,
   Body,
   Controller,
   Delete,
@@ -78,6 +79,15 @@ export class AppController {
       if (error instanceof GatewayTimeoutException) {
         const html = this.buildTimeoutHtml(error.message);
         res.status(504).type('text/html').send(html);
+        return;
+      }
+      if (error instanceof BadGatewayException) {
+        // send() instead of json(), which StreamMiddleware turns into a
+        // successful event stream
+        res
+          .status(502)
+          .type('application/json')
+          .send(JSON.stringify(error.getResponse()));
         return;
       }
       throw error;
