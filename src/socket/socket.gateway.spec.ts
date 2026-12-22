@@ -1,3 +1,4 @@
+import { Logger } from '@nestjs/common';
 import { SocketGateway } from './socket.gateway';
 
 const setup = () => {
@@ -17,7 +18,7 @@ const setup = () => {
 describe('SocketGateway', () => {
   beforeEach(() => {
     jest.useFakeTimers();
-    jest.spyOn(console, 'log').mockImplementation(() => undefined);
+    Logger.overrideLogger(false);
   });
   afterEach(() => jest.useRealTimers());
 

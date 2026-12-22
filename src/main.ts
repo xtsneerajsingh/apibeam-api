@@ -1,6 +1,8 @@
+import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import * as express from 'express';
 import { AppModule } from './app.module';
+import { createLogger } from './common/logger';
 
 // Polyfill globalThis.crypto.randomUUID for Node < 20.
 // @nestjs/schedule v6 calls crypto.randomUUID(), which is only available as
@@ -25,7 +27,9 @@ export const PORT = Number(process.env.PORT) || 3000;
 const chromeId = 'lppnphjckpnmekbjlciagcebgjempohh';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create(AppModule, {
+    logger: createLogger(),
+  });
   app.use(express.json({ limit: '50mb' }));
   app.use(express.urlencoded({ limit: '50mb', extended: true }));
   app.enableCors(
@@ -40,8 +44,7 @@ async function bootstrap() {
   );
 
   await app.listen(PORT, '127.0.0.1', () => {
-    console.log('Server started on:', PORT);
-    console.log('API URL:', `http://0.0.0.0:${PORT}/`);
+    Logger.log(`Server started on http://127.0.0.1:${PORT}/`, 'Bootstrap');
   });
 }
 

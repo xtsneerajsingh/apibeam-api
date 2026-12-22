@@ -6,6 +6,7 @@ import {
   NestInterceptor,
 } from '@nestjs/common';
 import { Observable } from 'rxjs';
+import { maskRoomId } from '../logger';
 
 @Injectable()
 export class RequestOriginInterceptor implements NestInterceptor {
@@ -17,7 +18,13 @@ export class RequestOriginInterceptor implements NestInterceptor {
     if (request) {
       const { method, originalUrl, ip, headers } = request;
       // GET query strings can contain the prompt, so keep them out of the logs
-      const path = originalUrl.split('?')[0];
+      const path = originalUrl
+        .split('?')[0]
+        .replace(
+          /^(\/(?:app|connect)\/)([^/]+)/,
+          (_: string, start: string, roomId: string) =>
+            start + maskRoomId(roomId),
+        );
       const userAgent = headers['user-agent'] || '';
       const origin = headers['origin'] || '';
       const referer = headers['referer'] || '';
