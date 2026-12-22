@@ -35,7 +35,7 @@ interface InactivityData {
 
 const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 60 * 1000;
-const PROVIDERS = ['chatgpt', 'claude', 'zai'];
+const PROVIDERS = ['chatgpt', 'claude', 'gemini', 'zai'];
 const FAILURE_MESSAGES: Record<string, string> = {
   input_not_found: 'The extension could not find the chat input on the page.',
   send_button_not_found:

@@ -41,6 +41,24 @@
       },
       "parser": "local"
     },
+    "gemini": {
+      "urls": {
+        "newChat": "https://gemini.google.com/app",
+        "temporaryChat": "https://gemini.google.com/app"
+      },
+      "selectors": {
+        "input": [
+          "rich-textarea .ql-editor[contenteditable=\"true\"]",
+          "[data-test-id=\"prompt-input\"][contenteditable=\"true\"]"
+        ],
+        "sendButton": [
+          ".send-button:not(.stop)",
+          "button[data-test-id=\"send-button\"]"
+        ],
+        "temporaryChatButton": ["[data-test-id=\"temp-chat-button\"]"]
+      },
+      "parser": "local"
+    },
     "zai": {
       "urls": {
         "newChat": "https://chat.z.ai",

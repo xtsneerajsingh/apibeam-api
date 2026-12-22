@@ -22,7 +22,7 @@ export interface ProviderConfig {
   providers: Record<string, ProviderSettings>;
 }
 
-const REQUIRED_PROVIDERS = ['chatgpt', 'claude', 'zai'];
+const REQUIRED_PROVIDERS = ['chatgpt', 'claude', 'gemini', 'zai'];
 const REQUIRED_SELECTORS = ['input', 'sendButton'];
 const WATCH_INTERVAL_MS = 5000;
 
