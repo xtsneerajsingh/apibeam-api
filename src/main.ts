@@ -21,7 +21,7 @@ async function bootstrap() {
         },
   );
 
-  await app.listen(PORT, '0.0.0.0', () => {
+  await app.listen(PORT, '127.0.0.1', () => {
     console.log('Server started on:', PORT);
     console.log('API URL:', `http://0.0.0.0:${PORT}/`);
   });
